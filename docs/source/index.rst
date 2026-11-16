@@ -6,7 +6,7 @@ Welcome to the piecash documentation!
 :Release: |version|
 :Date: |today|
 :Authors: sdementen
-:Project page: https://github.com/sdementen/piecash
+:Project page: https://github.com/gorf/piecash-community
 
 .. toctree::
    :maxdepth: 1

@@ -1,9 +1,12 @@
 What's new
 ==========
 
-Version 1.2.2 (unreleased)
+Version 1.3.0 (2026-11-16)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+- community-maintained release on PyPI under the existing ``piecash`` package name
+- project homepage now points to https://github.com/gorf/piecash-community
+- require SQLAlchemy >= 1.4 and remove the previous upper version cap (compatible with SQLAlchemy 2.0/2.1)
 - support locale currency setting (fix #174)
 - add explicit UTF-8 encoding when reading project files (fix Windows build with non-ASCII paths)
 - add Python 3.12 to CI matrix
@@ -31,7 +34,7 @@ Version 1.2.2 (unreleased)
 - warn and allow inferring default currency when root account has none (fix #251; GnuCash-compatible fallback via first top-level INCOME)
 - splits_df: tolerate splits with missing account instead of crashing (fix #211)
 - Compat: allow registry() without _bind for SQLAlchemy 2.0
-- remove upper limit on SQLAlchemy version (from PR #3, @atomsmith); require SQLAlchemy >= 1.4
+- SQLAlchemy upper-limit removal credited to PR #3 (@atomsmith); see release notes above
 - Compat: SQLAlchemy 2.1 (keep_foreign_keys=False, psycopg v3 in postgres extra)
 - CI: pin ubuntu-24.04 (ubuntu-latest no longer ships Python 3.8/3.9)
 

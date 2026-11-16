@@ -242,7 +242,7 @@ class Book(DeclarativeBaseGuid):
         Useful for books where the root commodity was never set (e.g. old files or
         XML-to-SQL conversions). Mirrors GnuCash find_root_currency(): prefer the
         first top-level INCOME account currency, then fall back to other currencies
-        in the book. See https://github.com/sdementen/piecash/issues/251
+        in the book. See https://github.com/gorf/piecash-community/issues/251
 
         :return: the :class:`Commodity` that was set as default currency
         :raises GnucashException: if no CURRENCY commodity can be found

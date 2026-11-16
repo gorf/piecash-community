@@ -5,14 +5,11 @@ piecash
    **Maintenance**: This is a community-maintained fork of piecash. It will continue to receive bug fixes and compatibility updates.
    The original project has limited maintenance. Issues and PRs are welcome. `Original repo <https://github.com/sdementen/piecash>`__
 
-   **Recent fixes (v1.2.2)**: PostgreSQL/MySQL test teardown (engine.dispose, pg_terminate_backend), test_scrub ordering, Unicode encoding in tests, deprecation warnings (Inspector, cache_ok, locale), pytest filterwarnings for clean CI.
+   **v1.3.0**: SQLAlchemy >= 1.4 (no upper cap; 2.0/2.1 compatible), locale currency, invoices, historical account balances,
+   ledger/balance fixes, PostgreSQL/MySQL test teardown, and CI for Python 3.8–3.12.
 
-.. image:: https://badges.gitter.im/sdementen/piecash.svg
-   :alt: Join the chat at https://gitter.im/sdementen/piecash
-   :target: https://gitter.im/sdementen/piecash?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge
-
-.. image:: https://github.com/sdementen/piecash/workflows/CI/badge.svg
-    :target: https://github.com/sdementen/piecash/actions
+.. image:: https://github.com/gorf/piecash-community/actions/workflows/github-actions.yml/badge.svg
+    :target: https://github.com/gorf/piecash-community/actions
 
 .. image:: https://readthedocs.org/projects/piecash/badge/?version=master
     :target: http://piecash.readthedocs.org
@@ -26,19 +23,15 @@ piecash
 .. image:: https://img.shields.io/pypi/dd/piecash.svg
     :target: https://pypi.python.org/pypi/piecash/
 
-.. image:: https://coveralls.io/repos/sdementen/piecash/badge.svg?branch=master&service=github
-    :target: https://coveralls.io/github/sdementen/piecash?branch=master
-
 
 Piecash provides a simple and pythonic interface to GnuCash files stored in SQL (sqlite3, Postgres and MySQL).
 
 :Documentation: http://piecash.readthedocs.org.
-:Gitter: https://gitter.im/sdementen/piecash
-:Github: https://github.com/sdementen/piecash
+:Github: https://github.com/gorf/piecash-community
 :PyPI: https://pypi.python.org/pypi/piecash
 
 
-It is a pure python package, tested on python 3.6 to 3.9, that can be used as an alternative to:
+It is a pure python package, tested on python 3.8 to 3.12, that can be used as an alternative to:
 
 - the official python bindings (as long as no advanced book modifications and/or engine calculations are needed).
   This is specially useful on Windows where the official python bindings may be tricky to install or if you want to work with
@@ -78,7 +71,8 @@ The project has reached beta stage.
 .. important::
 
    If you want to work with python 2.7/3.4 and books from gnucash 2.6.x series, you can use piecash 0.19.0.
-   Versions of piecash as of 1.0.0 supports python >=3.6 and books from gnucash 3.0.x series.
+   Versions of piecash as of 1.0.0 support books from gnucash 3.0.x series.
+   Current releases target python 3.8+ (CI covers 3.8–3.12) and require SQLAlchemy >= 1.4.
 
 .. warning::
 

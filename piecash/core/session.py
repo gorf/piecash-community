@@ -485,7 +485,7 @@ def open_book(
                 "Root account has no commodity/currency set; book.default_currency will "
                 "fall back (GnuCash-style: first top-level INCOME, then other currencies) "
                 "until you set it or call book.infer_default_currency() to persist a fix. "
-                "See https://github.com/sdementen/piecash/issues/251",
+                "See https://github.com/gorf/piecash-community/issues/251",
                 UserWarning,
                 stacklevel=2,
             )
