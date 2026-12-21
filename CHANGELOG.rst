@@ -1,7 +1,7 @@
 What's new
 ==========
 
-Version 1.3.1 (unreleased)
+Version 1.3.1 (2026-12-21)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 - fix Commodity.currency_conversion(at_date=...): include prices dated on at_date
