@@ -5,6 +5,7 @@ piecash
    **Maintenance**: This is a community-maintained fork of piecash. It will continue to receive bug fixes and compatibility updates.
    The original project has limited maintenance. Issues and PRs are welcome. `Original repo <https://github.com/sdementen/piecash>`__
 
+   **v1.3.1**: fix currency conversion by date when GnuCash stored the price with a time of day.
    **v1.3.0**: SQLAlchemy >= 1.4 (no upper cap; 2.0/2.1 compatible), locale currency, invoices, historical account balances,
    ledger/balance fixes, PostgreSQL/MySQL test teardown, and CI for Python 3.8–3.12.
 
