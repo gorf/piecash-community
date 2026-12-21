@@ -1,6 +1,12 @@
 What's new
 ==========
 
+Version 1.3.1 (unreleased)
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- fix Commodity.currency_conversion(at_date=...): include prices dated on at_date
+  even when GnuCash stored them with a time-of-day or compact timestamp (issue #4)
+
 Version 1.3.0 (2026-11-16)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 

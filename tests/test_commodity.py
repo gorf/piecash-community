@@ -7,6 +7,7 @@ from decimal import Decimal
 import pytest
 
 from piecash import Price, Commodity, GnucashException
+from piecash._common import GncConversionError
 from piecash.core.commodity import GncPriceError
 from test_helper import (
     db_sqlite_uri,
@@ -15,12 +16,23 @@ from test_helper import (
     new_book_USD,
     book_uri,
     book_basic,
+    book_historical_prices,
+    book_investment,
     is_inmemory_sqlite,
     needweb,
 )
 
 # dummy line to avoid removing unused symbols
-a = db_sqlite_uri, db_sqlite, new_book, new_book_USD, book_uri, book_basic
+a = (
+    db_sqlite_uri,
+    db_sqlite,
+    new_book,
+    new_book_USD,
+    book_uri,
+    book_basic,
+    book_historical_prices,
+    book_investment,
+)
 
 
 class TestCommodity_create_commodity(object):
@@ -210,3 +222,40 @@ class TestCommodity_create_prices(object):
 
         with pytest.raises(GncPriceError):
             cdty.update_prices()
+
+
+class TestCommodity_currency_conversion_at_date(object):
+    def test_created_price_on_same_day(self, book_basic):
+        EUR = book_basic.commodities(namespace="CURRENCY")
+        USD = book_basic.currencies(mnemonic="USD")
+        Price(
+            commodity=USD,
+            currency=EUR,
+            date=date(2014, 2, 22),
+            value=Decimal("0.54"),
+        )
+        book_basic.flush()
+
+        assert USD.currency_conversion(EUR, at_date=date(2014, 2, 22)) == Decimal("0.54")
+        with pytest.raises(GncConversionError):
+            USD.currency_conversion(EUR, at_date=date(2014, 2, 21))
+
+    def test_gnucash_price_on_same_day(self, book_investment):
+        # GnuCash stores this price as 2017-11-15 23:00:00. Same-day lookup must work.
+        veur = book_investment.commodities(mnemonic="VEUR")
+        eur = book_investment.default_currency
+        price = veur.prices.first()
+        assert price.date == date(2017, 11, 15)
+        assert veur.currency_conversion(eur, at_date=price.date) == price.value
+
+    def test_historical_price_on_or_before_date(self, book_historical_prices):
+        eur = book_historical_prices.commodities(mnemonic="EUR")
+        gbp = book_historical_prices.commodities(mnemonic="GBP")
+
+        # Price on 2020-10-18 is stored with a 23:00 timestamp; it must still be used.
+        assert eur.currency_conversion(gbp, at_date=date(2020, 10, 18)) == Decimal("0.85")
+        # Between quotes, use the most recent price on or before at_date.
+        assert eur.currency_conversion(gbp, at_date=date(2020, 8, 1)) == Decimal("0.5")
+        with pytest.raises(GncConversionError):
+            # Before both EUR->GBP (from 2020-02-14) and GBP->EUR (from 2020-01-01).
+            eur.currency_conversion(gbp, at_date=date(2019, 12, 31))

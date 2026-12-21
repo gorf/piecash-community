@@ -261,11 +261,16 @@ class Commodity(DeclarativeBaseGuid):
             at_date = at_date.date()
 
         def price_query(prices, curr):
-            q = prices.filter_by(currency=curr)
+            # GnuCash stores price timestamps with a time-of-day (often 10:59 or
+            # 23:00) and sometimes as compact YYYYMMDDHHMMSS text. Comparing the
+            # raw SQL value to a bound midnight datetime can skip a price that
+            # falls on at_date itself. Compare the decoded Python dates instead.
+            candidates = prices.filter_by(currency=curr).all()
             if at_date is not None:
-                q = q.filter(Price.date <= at_date)
-            q = q.order_by(Price.date.desc())
-            return q.first()
+                candidates = [price for price in candidates if price.date <= at_date]
+            if not candidates:
+                return None
+            return max(candidates, key=lambda price: price.date)
 
         # conversion is done from self.commodity to currency (if possible)
         sc2c = price_query(self.prices, currency)
