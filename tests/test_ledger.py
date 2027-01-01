@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
 
+from datetime import date
 from pathlib import Path
 
 import pytest
 
 import piecash
-from test_helper import book_complex
+from test_helper import book_basic, book_complex
 
 # dummy line to avoid removing unused symbols
-a = book_complex
+a = book_basic, book_complex
 
 REFERENCE = Path(__file__).parent / "references"
 
@@ -50,3 +51,24 @@ def test_short_account_names_raise_error_when_duplicate_account_names(book_compl
         "You cannot use the 'short_account_names' option.",
     ):
         piecash.ledger(book_complex, short_account_names=True)
+
+
+@pytest.mark.parametrize("locale", [False, True])
+def test_ledger_ungrouped_amounts(book_basic, locale):
+    """Keep share quantities, prices and cash amounts unambiguous for Ledger."""
+    asset = book_basic.accounts(name="asset")
+    broker = book_basic.accounts(name="broker")
+    transaction = piecash.Transaction(
+        post_date=date(2022, 3, 10),
+        description="Buy shares",
+        currency=asset.commodity,
+        splits=[
+            piecash.Split(account=asset, value=-120000),
+            piecash.Split(account=broker, value=120000, quantity=1200),
+        ],
+    )
+    book_basic.flush()
+
+    output = piecash.ledger(transaction, locale=locale)
+    assert " 1200.00 @@ EUR 120000.00" in output
+    assert "EUR -120000.00" in output
